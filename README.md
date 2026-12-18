@@ -2,7 +2,7 @@
 
 Javi Lopez · 18 December 2026
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Supplementary checks](checks/README.md) · [GitHub Actions](https://github.com/Javilop/erdos-719-packing-products/actions/workflows/verify.yml) · [Erdős #719](https://www.erdosproblems.com/719)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean 4](LEAN.md) · [Supplementary checks](checks/README.md) · [GitHub Actions](https://github.com/Javilop/erdos-719-packing-products/actions/workflows/verify.yml) · [Erdős #719](https://www.erdosproblems.com/719)
 
 ## Results
 
@@ -19,7 +19,7 @@ These structural conditions allow unbounded packing size and face multiplicity. 
 
 A local obstruction at a single has six distinct witnesses. When its four lists have distinct tips we use a bipartite matching. For lists drawing on two recurring tips we share triples across witnesses and use a three-coloring. The two-single argument permits prescribing two directions at the first single, using at most four of the six options available at the second.
 
-The mathematical proof is written and independent of the programs. The workflow checks the archive hashes, small local configurations and concrete examples. It makes no claim of Lean verification.
+The [Lean proof](LEAN.md) establishes Theorem 2 and its rank-three decomposition consequence, also for separate pieces. It sharpens the four-witness bound in Section 4 to **three** by fixing one pivot. Theorem 1 in full generality is proved in the paper. The Python examples are separate from the formal proof.
 
 ## Reproduction and attribution
 
