@@ -1,0 +1,10 @@
+ordered witnesses {'A': 12, 'B': 24}
+rigid list profiles 6
+compatible six-group patterns {'D': 220, 'R': 40}
+shared request patterns {'compatible': 6, 'same_side': 4}
+cores D members 23 packing 8 faces in sample cover 11
+cores R members 27 packing 8 faces in sample cover 11
+cores DR members 45 packing 15 faces in sample cover 21
+cores DDR members 63 packing 22 faces in sample cover 31
+cores DDRR members 85 packing 29 faces in sample cover 41
+rejected mutations 4

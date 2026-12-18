@@ -1,0 +1,511 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=31mm,right=31mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Products of maximum packings of four-sets},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.13}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-packing-products}{\texttt{github.com/Javilop/erdos-719-packing-products}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\begin{document}
+{\fontsize{20}{25}\selectfont\bfseries\color{ink}
+Products of maximum packings\\of four-sets\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove a sufficient condition for covering a family of four-sets
+by three triples per member of a maximum packing. The condition
+uses independent choices between two alternatives in some
+positions of a packing. We allow arbitrarily many positions
+with just one option. The proof uses a six-neighbor matching
+argument and a separate three-coloring for each repeated pair
+of points. The resulting cases of Erdős and Sauer's decomposition
+problem have no bound on face multiplicities.
+
+\sect{1}{The product condition}
+Let $\F$ be a finite family of distinct four-sets. A \emph{face}
+is a triple. Members \emph{touch} when they have a common face,
+including equality. Otherwise they \emph{avoid} one another.
+Write $m=\nu(\F)$ for the maximum size of a packing, a subfamily
+whose distinct members avoid one another. Let $\tau(\F)$ be the
+minimum number of faces covering $\F$ by inclusion.
+
+A \emph{product} consists of $m$ nonempty groups of members,
+each a singleton or a pair of distinct touching members.
+Members of different groups avoid each other. Thus choosing
+one member per group always gives a maximum packing. A member
+of a singleton group is called a \emph{single}. We say that
+a member \emph{meets a whole pair} if it touches both members
+of one paired group.
+
+\heading{Theorem 1}
+For any product one can cover, with at most $3m$ faces, all
+members that meet a whole pair or touch at most one single.
+In particular $\tau(\F)\le 3m$ if every member touching two
+or more singles meets a whole pair.
+
+\heading{Theorem 2}
+If some product has at most two singles, then
+$\tau(\F)\le 3m$ without any condition on their common contacts.
+
+\newsec{2}{What a pair can pay for}
+These are sufficient conditions for the factor in the
+four-set case of Aharoni and Zerbib~\cite[Conjecture 1.10]{az}.
+The factor cannot be decreased in general, even for one paired
+group. All five four-subsets of a five-set have packing number
+one and need three triples. We give the implication for Erdős
+Problem~719 in Section~10.
+
+The independent choice argument of Vuong~\cite[Lemma 2.2]{vuong}
+for triangle packings applies here. Each member meets a whole
+pair or touches a single. Otherwise
+choose in each group a member avoiding it, then add it to the
+packing. We use $+$ and $-$ for adjoining or deleting a point,
+and sometimes write a set simply by listing its elements.
+
+Write a paired group as
+\[
+             P=H+x,\qquad Q=H+y,\qquad |H|=3.
+\]
+A member touching both contains $H$ or has the form
+\[
+               Q_a=(H-a)+x+y,\qquad a\in H .
+\]
+Indeed, if it misses a point of $H$, it needs the other two
+points and both $x,y$. Buy $H$ as a covering face. Two more faces
+cover the three $Q_a$ even if all are present. Moreover for any
+two-set $B\subset H$ we can prescribe $B+x$ as one of those
+two faces. It covers the set $B+x+y$ and the remaining two
+sets share a face. We can equally prescribe $B+y$.
+
+\heading{Local members}
+For a single $U$ call a member \emph{local at $U$} if it differs
+from $U$, touches precisely $U$ among the singles and meets no
+whole pair. Write it uniquely as
+\[
+              T_i(w)=(U-i)+w,\qquad i\in U,\quad w\notin U.
+\]
+Let $A_i$ be the set of all $w$ occurring in this direction.
+To prove Theorem~1 it suffices to cover all singles, all
+local members and all members meeting whole pairs.
+
+\newsec{3}{The two possible witnesses}
+Suppose $i,j\in U$ are different and $w\in A_i,\ t\in A_j$
+are different. The two local members avoid each other. There
+must be a paired group with one end touching $T_i(w)$ and
+the other touching $T_j(t)$. Otherwise, in every pair choose
+an end avoiding both. Retain all other singles and replace $U$
+by both local members, increasing the packing. Call such a
+group a \emph{witness}. Each local member avoids the opposite end.
+
+Put $B=U\ol\{i,j\}$. With $P$ touching $T_i(w)$ and $Q$
+touching $T_j(t)$, the possibilities are
+\[
+\begin{array}{c|c|c|c}
+ &H& P & Q\\ \hline
+ \mathrm{A} & B+z & H+w & H+t\\
+ \mathrm{B} & \{h,w,t\} & H+j & H+i
+\end{array}
+\]
+where $z$ is outside $U\cup\{w,t\}$ and $h\in B$.
+
+To check the list, each end contains exactly two points of $U$
+because it avoids $U$ and touches a local member. Also $P$
+contains $w$ and misses $i$, and $Q$ contains $t$ and misses $j$.
+The two points outside $H$ are therefore both outside $U$
+or both in $U$. In the first case $H\cap U=B$ and $H$ contains
+neither tip, since a local member cannot touch both ends.
+In the second case $w,t$ are in $H$. Its one point $h$ in $U$
+belongs to $B$ since $P$ misses $i$ and $Q$ misses $j$.
+The set $T_i(w)$ already contains $h,w$, so the extra point
+of $Q$ must be missing from $T_i(w)$. This forces it to be $i$,
+and similarly the extra point of $P$ is $j$.
+
+For fixed $U$ a witness determines both unordered pairs
+$\{i,j\}$ and $\{w,t\}$. In A read off $H\cap U$ and the two
+ends outside $H$. In B read off the two ends outside $H$ and
+$H\ol U$, respectively.
+
+\newsec{4}{A prescription and the two-single case}
+A local member has just three faces besides its contact with
+$U$. Each can be shared with at most one paired group. For
+fixed $i$ and $w\in A_i$, different choices of $(j,t)$ from
+Section~3 need different groups. Hence
+\begin{equation}
+          \sum_{j\ne i}|A_j\ol\{w\}|\le 3 .
+\end{equation}
+
+Fix any two distinct directions $i,j$ and put $B=U\ol\{i,j\}$.
+Buy the two faces $U-b$ for $b\in B$, thus covering $U$
+and all its local members except possibly those in directions
+$i,j$. If $w\in A_i$ and $t\in A_j$ differ, take a witness
+and include $B+w$ among its three payments.
+In A this is Section~2. In B write $B=\{h,z\}$. We have
+already bought $U-z=\{h,i,j\}$, which covers $Q_w,Q_t$.
+Buy $H$, one face of $Q_h$ and $B+w$ for that group.
+Interchanging $w,t$ allows either tip to be removed from
+both lists.
+
+If both lists are nonempty, each has size at most four by (1).
+As long as distinct tips on opposite sides remain, choose two such tips, then
+remove the chosen tip in the initially shorter list from both
+lists wherever it occurs. Break any initial tie arbitrarily. A group already used cannot be needed
+again since it determines the unordered tip pair. At most four
+groups are used. If a list is now empty, pay the face of $U$
+in the other direction. Otherwise both lists have the same
+sole tip $v$, and $B+v$ suffices. This proves the prescription.
+
+\heading{Proof of Theorem 2}
+For two singles $U,V$ a common contact is possible only when
+$|U\cap V|=2$, and contains this pair and one more point from
+each. In this case take $\{i,j\}=U\cap V$ at $U$. Its first two
+payments cover all common contacts. Otherwise take any choice.
+At $V$ each group used by $U$ rules out at most one of the six
+choices. Apply a free prescription there. With at most one
+single use the prescription directly. \hfill$\square$
+
+\newsec{5}{The two types of single requiring help}
+For Theorem~1 we work with all singles at once. If some $A_i$
+is empty, buy all faces of $U$ except $U-i$. If two lists
+$A_i,A_j$ are the same singleton $\{w\}$, buy the two faces
+in the other directions and $(U\ol\{i,j\})+w$. In either case
+three faces cover $U$ and its local members.
+
+Call any remaining single \emph{rigid}. There are just two
+types up to relabeling points.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item D. Each of the four lists consists of one point, and
+the four points are distinct.
+\item R. At least two lists consist of the same two points.
+All lists are nonempty subsets of these two points. Any
+one-point lists have different entries.
+\end{itemize}
+Indeed, if every list has size at least two, each of the
+three terms in (1) is at least one. For each choice of $w$
+all three must equal one, so the other lists have size two
+and contain $w$. This gives R.
+
+Otherwise use (1) at a one-point list. Each other one-point
+list gives one, as does each larger list at a minimum. Thus
+larger lists have size two and contain the entry of every
+one-point list. If there are any larger lists there are at
+most two one-point lists. With two such lists the conclusion
+follows. With just one, use (1) at the second entry of a
+two-point list. The one-point list gives one and the other
+two lists must each contain that second entry. This proves
+the classification.
+
+At a rigid single, each of the six pairs of directions admits
+a witness. Choose one per pair. Its two tips are the distinct
+entries from those directions in D, and the same two points
+throughout in R. In particular every entry in either of the
+two lists lies among these two tips.
+
+\newsec{6}{All six witnesses have form A}
+Fix a rigid single $U$. For any local $T_i(w)$ and every
+$j\ne i$, the witness chosen for $ij$ touches $T_i(w)$.
+This follows in both forms in Section~3 because $w$ is one of
+the two tips. These three different witnesses use all three
+faces available outside $U$. Thus no other paired group can
+touch $T_i(w)$. In particular the witnesses are unique.
+
+Suppose a witness for $ij$ has form B, with point $h\in U$
+and fourth point $k$ of $U$. Its contact with $T_i(w)$ uses
+the face $\{h,j,w\}$. The witness for $ik$ cannot be of
+form A, as it would use the same face. Therefore $ik$ also
+has form B.
+
+Two witnesses of form B at direction $i$ cannot have the same
+common point $h$ in $U$. Each would have an end containing
+$\{h,i,w\}$, contrary to avoidance between groups. Hence the
+common point for $ik$ is $j$. Repeating the preceding argument
+with $ik$ shows that $ih$ has form B as well.
+
+It follows that any direction incident with form B has all
+three of its witnesses in that form. Thus even one B would
+force all six. At each direction $i$ the three common points
+would then run through $U-i$. Each point would occur three
+times, counting incidences with directions. Yet each witness
+contributes two incidences of its common point. This is
+impossible.
+
+\heading{Requests}
+A rigid single $U$ now has six possible requests. At its
+witness $H+x,H+y$ for directions $i,j$ it requests the
+two-set $B=U\ol\{i,j\}\subset H$. A payment of either $B+x$
+or $B+y$ satisfies that request. One satisfied request anywhere
+suffices for $U$. Buy $U-b$ for both $b\in B$, and $B$ extended
+by the other tip. These three faces finish $U$ and its local
+members. The same payment can satisfy many requests for the
+same two-set.
+
+\newsec{7}{When two different requests meet}
+Suppose two rigid singles $U,V$ request different two-sets
+$B,C$ at the same group $g=(H+x,H+y)$ and $U$ has type D.
+Write
+\[
+           U=B+a+b,\qquad V=C+c+d .
+\]
+The extra points $a,b,c,d$ are outside $H\cup\{x,y\}$.
+Name them so that the following four members are local,
+the first two at $U$ and the last two at $V$.
+\[
+          B+a+x,\quad B+b+y,\quad C+c+x,\quad C+d+y .
+\]
+Such names exist by the definition of a witness. We claim
+these four members cannot all avoid one another.
+
+Indeed, at either single the two displayed members have just
+$g$ in common among touching paired groups. By Section~6 their
+contacts are exactly the three witnesses incident to their
+respective directions, which are different. Across the two
+singles, two members using the same tip, if touching another
+group in common, touch the same end. This is because all the
+contacts are of form A, with that tip as the point outside
+the common triple of the group. Members using different tips
+could force opposite ends at a second group only if it had tips
+$x,y$. At the type D single this pair of tips occurs just once.
+
+Thus in each group other than $g$ we can choose an end avoiding
+all four. Locality ensures the four members avoid every
+retained single. If they also avoided
+one another, they would replace $U,V$ and the one choice at
+$g$ by four packing members. This proves the claim.
+
+The two-sets $B,C$ meet in one point $h$. So the only possible
+contact requires $a=c$ or $b=d$. Suppose $a=c$, the other case
+being symmetric. The shared face $\{h,a,x\}$ belongs to an end
+of another witness at each single, by the exhaustion of faces
+in Section~6. These witnesses must be the same group. If $V$
+had type R, this group would again have tips $x,y$, impossible
+at $U$. Hence $V$ also has type D.
+
+\newsec{8}{The assignment for distinct tips}
+First, whenever all requests at a paired group are for the
+same two-set, meet them all with a single payment using
+Section~2. Mark the requesting singles as served. Here the
+requests at a group refer to the full initial list.
+A group with no requests can use Section~2 directly.
+
+Consider a group with at least two different requests, one
+made by a type D single. By Section~7 all its requests are
+from type D singles. In fact, any request different from
+the given one is from type D. Compare one of those in turn
+with any other request equal to the given one.
+
+Fix one requested two-set $B$. The outer pairs $\{a,b\}$ of
+the singles requesting it are pairwise disjoint, since those
+singles all contain $B$ and avoid one another. Each outer
+pair must meet the outer pair of a fixed single requesting a
+different two-set at this group, by Section~7. There are at
+most two such disjoint pairs. As $H$ has three two-sets, at
+most six singles request anything at the group.
+
+Form a bipartite graph on the unserved type D singles and
+their witness groups, joining each single to its six witnesses.
+No witness here was used at the first step, since that would
+have served this single. The right degrees are at most six.
+Any set of $s$ left vertices therefore has at least $s$ neighbors,
+by counting its $6s$ incidences. Hall's marriage theorem gives
+a matching serving every one of these singles.
+
+Use the prescription of Section~2 in each matched group and
+the three payments of Section~6 at each served single. No
+paired group used in the matching has any type R request.
+In particular, each unserved type R single still has all six
+witnesses available. This last assertion is essential for the
+count by points in the next section.
+
+\newsec{9}{A shared payment for repeated tips}
+Partition the remaining type R singles according to their
+pair of tips $\{x,y\}$. The sets of witnesses used by different
+classes are disjoint, as the tips are precisely the two points
+distinguishing the two ends of each witness.
+
+Fix one class. Let $W$ be the union of its singles, let $E$
+be the set of unordered pairs of points occurring together
+in one of them, and let $g$ count its different witness groups.
+We have
+\[
+                       |W|\le g,\qquad |E|\le 3g .
+\]
+For the first inequality, each point of $W$ occurs in at
+least three of the triples $H$. In a single containing that
+point, the three pairs through it have distinct witnesses.
+Count incidences with the $g$ triples. For the second,
+every pair in $E$ lies in its witness triple, and each triple
+has just three pairs.
+
+Pay $H$ for each of the $g$ groups. Now buy the faces
+$\{h,x,y\}$ for all $h\in W$. Together these payments cover
+every member meeting any of these whole pairs. Indeed each
+of their triples $H$ contains at least two points of $W$,
+so every $Q_a$ from Section~2 contains one of the new faces.
+
+It remains to serve the singles. Color the points of $W$
+independently and uniformly with three colors. The expected
+number of monochromatic pairs in $E$ is $|E|/3\le g$. Fix
+a coloring with at most $g$ such pairs. For each of them,
+say $B$, buy $B+x$. Every single in this class has four points
+and therefore contains a monochromatic pair. This satisfies
+one of its requests. Finish each single with its own three
+faces as in Section~6.
+
+In total these paired groups cost at most $g+|W|+g\le3g$.
+For any unused paired group use Section~2. All singles have
+cost at most three each, completing Theorem~1.
+\hfill$\square$
+
+\newsec{10}{Decomposition and the scope of the bound}
+\heading{Corollary}
+For a simple triple system $G$ on $n$ points, take $\F$ to
+consist of the four-sets all of whose faces belong to $G$.
+Suppose each component under touching admits a product
+satisfying the full-cover condition of Theorem~1 or Theorem~2.
+Then the edges of $G$ admit a partition into single edges and
+complete triple systems on four points with at most
+$\ex_3(n,K_4^{(3)})$ parts.
+
+Indeed packings and covers add across components, so
+$\tau(\F)\le3\nu(\F)$. Removing a cover leaves a system
+without a tetrahedron. Using each packed tetrahedron as one
+part saves three parts, so the resulting count satisfies
+\[
+ |G|-3\nu(\F)\le |G|-\tau(\F)\le \ex_3(n,K_4^{(3)}).
+\]
+This is the stated case of the problem of Erdős and
+Sauer~\cite{er}. A sufficient condition for the first test is
+that any two singles share at most one point. Theorem~1 itself
+allows arbitrary intersections consistent with packing and
+counts only the members it specifies.
+
+\heading{Higher ranks}
+The link reduction of Davis and contributors~\cite{link}
+permits the same tests on the four-set families arising
+at its leaves. For $k>4$ project the members through a point
+by removing that point. Take a maximum packing of size $q$
+and a cover of size at most $(k-2)q$ in the link. Lift the
+cover by adjoining the point and buy the $q$ projected
+packing members themselves as faces. Any packing of uncovered
+members can be enlarged by the $q$ original members. Iterating
+therefore gives the factor $k-1$ whenever the four-set families
+used in the reduction pass the full-cover tests. The partition
+argument then applies in rank $k-1$. There is no assumption
+that a particular product restricts to a product in a link.
+
+\newsec{11}{Connected examples with both types}
+Start a block with a single $U$ on four points. For type D
+choose a distinct new point $x_i$ for each $i\in U$ and
+include $T_i(x_i)$. For type R take two new points $x,y$
+and include both $T_i(x)$ and $T_i(y)$ for every $i$.
+For each direction pair $ij$ introduce a fresh point $z_{ij}$
+and include the two ends of the form A witness of Section~3
+with $H=(U\ol\{i,j\})+z_{ij}$ and the corresponding tips.
+
+These six pairs and $U$ give a product of size seven.
+Different groups avoid each other by construction. A packing
+using $s$ local members in D loses at least $\binom{s}{2}$
+of the six pairs, since every two chosen locals exclude both
+ends of their own witness. In R it can take at most two locals,
+and with two it loses their witness. This proves maximal size
+in both cases.
+
+Use any number of these blocks sharing a fixed two-set $B$
+of their singles and otherwise disjoint. Add a new point $z$
+and all pages $B+z+d$ for one $d\in U\ol B$ per block, together
+with at least five such pages using distinct fresh points $d$.
+Use two fresh pages as one paired group. A packing can take at
+most one page and seven members per block, which the product
+attains. The pages all meet that whole pair, so Theorem~1
+applies. The family is connected under touching, since the
+local members join each single to its witnesses and a page
+joins each single to the new group. Every maximum packing
+uses a face of arbitrarily high multiplicity as the number
+of fresh pages grows.
+
+The family is exactly the tetrahedra of its triple shadow.
+A tetrahedron through $z$ must be a page, since no triple
+through $z$ uses two tips of pages. Within a block one through
+$z_{ij}$ must be a witness end, since its two tips never
+occur together. The remaining four-sets use at most one local
+tip and in D that tip cannot occur with its omitted point.
+Points outside $B$ from different blocks never occur together.
+
+\newsec{12}{Verification and attribution}
+The proof above uses only the arguments in the text.
+The repository contains the article source and two
+supplementary checks, with commands and expected output.
+\begin{center}
+\repo
+\end{center}
+The first check enumerates the two possible contact patterns
+directly on seven points, then builds the six witnesses
+simultaneously. It checks the three contacts at each local
+member and the payment for either tip. There are 220 ordered
+patterns of type D and 40 of type R under the conventions in
+the code. These counts include isomorphic lists. The second check computes packing sizes
+and triple-shadow closures for small instances of Section~11,
+and tests the rejection of altered data.
+
+The use of alternative packing members is related to
+the exchange arguments of Davis and contributors~\cite{dc}.
+Our main step is to treat all six witnesses simultaneously
+and to cover collections of witnesses with a shared pair of
+tips by the coloring in Section~9.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+for research, proof development, testing, coding and writing.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{dc} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/f52a94a8521f3c746e514e5f06e9d9279bb65230/docs/research-results/erdos-sauer-multiplicity/MULTIPLICITY.md}{The Erdős--Sauer bound at multiplicity three and up to order $r\log r$}, 12 December 2026.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{vuong} N. M. Vuong.
+\href{https://arxiv.org/abs/2612.12882}{A third of the way from 3 to 2:
+An improved upper bound for Tuza's conjecture}.
+arXiv:2612.12882.
+\end{thebibliography}
+\endgroup
+\end{document}
