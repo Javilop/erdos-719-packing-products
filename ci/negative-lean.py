@@ -6,13 +6,16 @@ import subprocess as sp
 from tempfile import TemporaryDirectory
 
 formal = Path(__file__).resolve().parents[1] / "formal"
-header = """import ProductBridge
+header = """import ProOneStatement
+import ProOneSpreadOut
 
 set_option autoImplicit false
 open Finset
 noncomputable section
 namespace Sauer.Products
 variable {α ι : Type*} [DecidableEq α] [DecidableEq ι]
+open Main
+variable {β : Type*} [DecidableEq β] {l b : ι} {D : Finset ι}
 variable {F M : Family α} {U : Finset α} {s : Finset ι}
 variable {G : ι → Family α} {r : ι} {i j : α}
 """
@@ -27,6 +30,22 @@ cases = [
     ("strict extremal inequality", "ProductBridge", "erdos_719_products", "D.card ≤", "D.card <"),
     ("wrong rank", "ProductBridge", "erdos_719_products", "H.IsUniform 3", "H.IsUniform 4"),
     ("omit the product input", "ProductBridge", "erdos_719_products", "ByPieces (simplices H 3)", "True"),
+    ("six different witnesses", "ProOneSix", "Need.six", "6 ≤", "7 ≤"),
+    ("D incidence bound", "ProOneBound", "at_most_six", "D.card ≤ 6", "D.card ≤ 5"),
+    ("threshold for a shared core", "ProOneCompare", "Ask.same", "i ∈ row G b \\ plate G l", "i ∈ row G b"),
+    ("number of monochromatic pairs", "ProOneColour", "cheap_colour", "3 * (sameColour E edge f).card", "4 * (sameColour E edge f).card"),
+    ("Theorem 1 group size", "ProOneTheorem", "Choices.product_cover", "(G l).card ≤ 2", "(G l).card ≤ 3"),
+    ("Theorem 1 covering cost", "ProOneTheorem", "Choices.product_cover", "3 * M.card", "2 * M.card"),
+    ("Theorem 1 triple size", "ProOneTheorem", "Choices.product_cover", "Uniform 3 C", "Uniform 2 C"),
+    ("Theorem 1 full-cover test", "ProOneTheorem", "Choices.product_all", "¬ AtMostOneSingle s G T", "AtMostOneSingle s G T"),
+    ("sparse-single threshold", "ProOneSpreadOut", "Choices.sparse_singles", "(U ∩ V).card ≤ 1", "(U ∩ V).card ≤ 2"),
+    ("literal nonempty groups", "ProOneStatement", "products_literal", "1 ≤ (G i).card", "0 ≤ (G i).card"),
+    ("literal separation", "ProOneStatement", "products_literal", "(P ∩ Q).card ≤ 2", "(P ∩ Q).card ≤ 3"),
+    ("literal global maximum", "ProOneStatement", "products_literal", "L.card ≤ s.card", "L.card ≤ s.card + 1"),
+    ("literal paired contacts", "ProOneStatement", "products_literal", "G i, 3 ≤ (T ∩ P).card) ∨", "G i, 2 ≤ (T ∩ P).card) ∨"),
+    ("literal singleton contacts", "ProOneStatement", "products_literal", ")).card ≤ 1) →", ")).card ≤ 2) →"),
+    ("mixed rank-three decomposition", "ProOneBridge", "erdos_719_by_products", "D.card ≤", "D.card <"),
+    ("higher-rank link decomposition", "ProOneLinks", "erdos_719_product_links", "D.card ≤", "D.card <"),
 ]
 
 
@@ -45,7 +64,7 @@ def run(path, change):
         anchor = text.splitlines()[start - 1].rindex("by")
         regions.append((label, (start, anchor), (last + 1, 0)))
     path.write_text(text + "\nend Sauer.Products\n")
-    cmd = ["lake", "env", "lean", "-j1", str(path.relative_to(formal))]
+    cmd = ["lake", "env", "lean", "-j1", "-M4096", str(path.relative_to(formal))]
     result = sp.run(cmd, cwd=formal, text=True, capture_output=True)
     log = result.stdout + result.stderr
     if not change:

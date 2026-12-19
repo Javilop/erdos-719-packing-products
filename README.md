@@ -19,7 +19,7 @@ These structural conditions allow unbounded packing size and face multiplicity. 
 
 A local obstruction at a single has six distinct witnesses. When its four lists have distinct tips we use a bipartite matching. For lists drawing on two recurring tips we share triples across witnesses and use a three-coloring. The two-single argument permits prescribing two directions at the first single, using at most four of the six options available at the second.
 
-The [Lean proof](LEAN.md) establishes Theorem 2 and its rank-three decomposition consequence, also for separate pieces. It sharpens the four-witness bound in Section 4 to **three** by fixing one pivot. Theorem 1 in full generality is proved in the paper. The Python examples are separate from the formal proof.
+The [Lean proof](LEAN.md) establishes both theorems and Section 10, including mixtures of the two product criteria and their use in higher-rank links. [Theorem 1 in cardinalities](formal/ProOneStatement.lean) contains no auxiliary witness hypotheses. The formal proof of Theorem 2 sharpens the four-witness bound in Section 4 to **three** by fixing one pivot. The Python examples are separate from the formal proof.
 
 ## Reproduction and attribution
 

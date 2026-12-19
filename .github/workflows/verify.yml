@@ -39,7 +39,7 @@ jobs:
           if-no-files-found: error
 
   formal:
-    name: Theorem 2, the decomposition consequence and kernel replay
+    name: Both theorems, three restricted decomposition statements and kernel replay
     timeout-minutes: 85
     runs-on: ubuntu-24.04
     env:
@@ -73,7 +73,7 @@ jobs:
           lake build --wfail | tee ../results/build.txt
           lake env lean -DwarningAsError=true Audit.lean | tee ../results/axioms.txt
           python3 -B ../ci/upstream.py --axioms ../results/axioms.txt
-      - name: Ten edits that must fail in Lean
+      - name: Twenty-six edits that must fail in Lean
         run: |
           set -euo pipefail
           python3 -B ci/negative-lean.py | tee results/negative-lean.txt
@@ -92,7 +92,7 @@ jobs:
             echo "Commit $GITHUB_SHA"
             echo "Run $GITHUB_RUN_ID"
             echo
-            echo 'Theorem 2 and its rank-three decomposition consequence hold in Lean with the product hypothesis. This check is independent of the Python examples. Theorem 1 is proved in the paper.'
+            echo 'Lean checks Theorems 1 and 2, both product tests at rank three and the link reduction with ProductLinks. These are restricted cases of Erdős #719. The examples are separate.'
             echo '~~~text'
             cat results/statement.txt results/negative-lean.txt results/axioms.txt
             echo '~~~'
